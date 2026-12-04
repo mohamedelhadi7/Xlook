@@ -1,0 +1,14 @@
+{
+  "id": "adminer-exposed",
+  "severity": "high",
+  "category": "exposed_panel",
+  "title": "Adminer database panel is reachable",
+  "why": "Adminer is a single-file database admin tool; an exposed copy lets attackers reach the database.",
+  "fix": "Remove Adminer or restrict it by IP.",
+  "request": { "path": "/adminer.php", "method": "GET" },
+  "matchers_condition": "and",
+  "matchers": [
+    { "type": "status", "status": [200] },
+    { "type": "word", "part": "body", "words": ["Adminer", "Login - Adminer"], "condition": "or" }
+  ]
+}

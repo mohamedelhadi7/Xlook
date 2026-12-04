@@ -1,0 +1,14 @@
+{
+  "id": "spring-actuator-env",
+  "severity": "high",
+  "category": "info_leak",
+  "title": "Spring Boot Actuator /env endpoint is exposed",
+  "why": "The Actuator /env endpoint can reveal configuration, environment variables and sometimes credentials of a Spring Boot app.",
+  "fix": "Disable or secure Actuator endpoints (management.endpoints.web.exposure).",
+  "request": { "path": "/actuator/env", "method": "GET" },
+  "matchers_condition": "and",
+  "matchers": [
+    { "type": "status", "status": [200] },
+    { "type": "word", "part": "body", "words": ["propertySources", "systemEnvironment"], "condition": "or" }
+  ]
+}

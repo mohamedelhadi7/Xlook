@@ -1,0 +1,14 @@
+{
+  "id": "git-config-exposed",
+  "severity": "high",
+  "category": "exposed_file",
+  "title": "Git repository config (.git/config) is exposed",
+  "why": "An exposed .git folder lets anyone download the full source code and its history, including any secrets ever committed.",
+  "fix": "Deny access to /.git/ in the web server, or deploy without the .git folder.",
+  "request": { "path": "/.git/config", "method": "GET" },
+  "matchers_condition": "and",
+  "matchers": [
+    { "type": "status", "status": [200] },
+    { "type": "word", "part": "body", "words": ["[core]", "repositoryformatversion"], "condition": "or" }
+  ]
+}

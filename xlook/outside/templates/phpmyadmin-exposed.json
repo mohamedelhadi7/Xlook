@@ -1,0 +1,14 @@
+{
+  "id": "phpmyadmin-exposed",
+  "severity": "high",
+  "category": "exposed_panel",
+  "title": "phpMyAdmin database panel is reachable",
+  "why": "phpMyAdmin gives direct access to the database. Exposed instances are hit by password guessing and known exploits.",
+  "fix": "Never expose phpMyAdmin to the internet; restrict it by IP or VPN.",
+  "request": { "path": "/phpmyadmin/", "method": "GET" },
+  "matchers_condition": "and",
+  "matchers": [
+    { "type": "status", "status": [200] },
+    { "type": "word", "part": "all", "words": ["phpMyAdmin", "pma_", "pmahomme"], "condition": "or" }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "env-file-exposed",
+  "severity": "high",
+  "category": "exposed_file",
+  "title": "Environment file (.env) is reachable",
+  "why": "'.env' files hold database passwords and API keys. If the web server returns it, anyone can read every secret.",
+  "fix": "Block dotfiles in the web server and keep .env outside the web root; rotate the exposed secrets.",
+  "request": { "path": "/.env", "method": "GET" },
+  "matchers_condition": "and",
+  "matchers": [
+    { "type": "status", "status": [200] },
+    { "type": "regex", "part": "body", "regex": "(?m)^[A-Z0-9_]+\\s*=" },
+    { "type": "word", "part": "body", "words": ["<html", "<!doctype"], "condition": "or", "negative": true }
+  ]
+}

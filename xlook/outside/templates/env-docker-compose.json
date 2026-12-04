@@ -1,0 +1,14 @@
+{
+  "id": "docker-compose-exposed",
+  "severity": "medium",
+  "category": "exposed_file",
+  "title": "docker-compose.yml is reachable",
+  "why": "A docker-compose file reveals the services, ports and often database passwords of the deployment.",
+  "fix": "Keep deployment files out of the web root.",
+  "request": { "path": "/docker-compose.yml", "method": "GET" },
+  "matchers_condition": "and",
+  "matchers": [
+    { "type": "status", "status": [200] },
+    { "type": "word", "part": "body", "words": ["services:", "image:"], "condition": "and" }
+  ]
+}

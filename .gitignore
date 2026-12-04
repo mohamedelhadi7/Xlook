@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+# Reports describe real code or sites: never publish them
+xlook_report/
+*_report/

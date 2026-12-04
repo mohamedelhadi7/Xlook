@@ -1,0 +1,14 @@
+{
+  "id": "env-backup-exposed",
+  "severity": "high",
+  "category": "exposed_file",
+  "title": "Backup environment file (.env.bak / .env.old) is reachable",
+  "why": "A backup copy of the secrets file, served as plain text.",
+  "fix": "Remove the backup and rotate the secrets inside it.",
+  "request": { "path": "/.env.bak", "method": "GET" },
+  "matchers_condition": "and",
+  "matchers": [
+    { "type": "status", "status": [200] },
+    { "type": "regex", "part": "body", "regex": "(?m)^[A-Z0-9_]+\\s*=" }
+  ]
+}

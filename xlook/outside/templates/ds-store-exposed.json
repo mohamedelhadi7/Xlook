@@ -1,0 +1,14 @@
+{
+  "id": "ds-store-exposed",
+  "severity": "low",
+  "category": "info_leak",
+  "title": "macOS .DS_Store file is exposed",
+  "why": "A .DS_Store file leaks the names of other files in the folder, helping an attacker discover more.",
+  "fix": "Block .DS_Store in the web server and remove it.",
+  "request": { "path": "/.DS_Store", "method": "GET" },
+  "matchers_condition": "and",
+  "matchers": [
+    { "type": "status", "status": [200] },
+    { "type": "word", "part": "body", "words": ["Bud1", "DSDB"], "condition": "or" }
+  ]
+}

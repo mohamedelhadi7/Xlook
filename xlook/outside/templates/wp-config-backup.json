@@ -1,0 +1,14 @@
+{
+  "id": "wp-config-backup",
+  "severity": "high",
+  "category": "exposed_file",
+  "title": "WordPress config backup (wp-config.php.bak) is readable",
+  "why": "wp-config.php.bak is served as plain text and contains the database password.",
+  "fix": "Delete the backup copy.",
+  "request": { "path": "/wp-config.php.bak", "method": "GET" },
+  "matchers_condition": "and",
+  "matchers": [
+    { "type": "status", "status": [200] },
+    { "type": "word", "part": "body", "words": ["DB_PASSWORD", "DB_NAME"], "condition": "or" }
+  ]
+}
